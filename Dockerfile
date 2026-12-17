@@ -1,6 +1,6 @@
 # --- Stage 1: Build ---
 # Images are pinned to versions (not floating tags) so Dependabot can read them and propose bumps as PRs.
-FROM rust:1.100.0-bookworm AS builder
+FROM rust:1.100.1-bookworm AS builder
 
 # Install system dependencies
 RUN apt-get update && apt-get install -y \
@@ -28,7 +28,7 @@ WORKDIR /usr/src/gst-plugins-rs/utils/fallbackswitch
 RUN cargo cinstall --destdir=/target
 
 # --- Stage 2: Runtime ---
-FROM debian:13.7-slim
+FROM debian:13.8-slim
 
 # Enable non-free and non-free-firmware repos for Intel drivers
 RUN sed -i 's/main/main contrib non-free non-free-firmware/g' /etc/apt/sources.list.d/debian.sources || \
